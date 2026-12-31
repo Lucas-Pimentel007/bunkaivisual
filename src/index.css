@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-papel: #F7F2E7;
+  --color-carvao: #1C1B1A;
+  --color-hanko: #B3271E;
+  --color-petroleo: #14555A;
+  --color-dourado: #C69A3A;
+  --color-cinza: #6B655C;
+  --color-cta: #1DB954;
+  --color-cta-hover: #17A349;
+
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F2E7;
+    color: #1C1B1A;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom thin scrollbar for horizontal ficha carousel */
+.fichas-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.fichas-scroll::-webkit-scrollbar-track {
+  background: rgba(28, 27, 26, 0.08);
+  border-radius: 9999px;
+}
+
+.fichas-scroll::-webkit-scrollbar-thumb {
+  background: #14555A;
+  border-radius: 9999px;
+}
+
+.fichas-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B3271E;
+}
+
+/* Continuous unstoppable infinite horizontal marquee */
+@keyframes fichas-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.fichas-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: fichas-marquee 28s linear infinite;
+  animation-play-state: running;
+}
+
+.fichas-marquee-track:hover,
+.fichas-marquee-track:active,
+.fichas-marquee-track:focus,
+.fichas-marquee-track:focus-within {
+  animation-play-state: running;
+}
+
+/* Subtle paper grain texture using CSS radial gradient (no external assets) */
+.bg-papel-grain {
+  background-color: #F7F2E7;
+  background-image: radial-gradient(rgba(28, 27, 26, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Subtle sumi ink vignette */
+.bg-carvao-sumi {
+  background-color: #1C1B1A;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(179, 39, 30, 0.09) 0%, transparent 55%);
+}
+
+/* Gentle scale-only pulsing animation for purchase card CTA buttons */
+@keyframes cta-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cta-pulse:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-cta-pulse {
+    animation: none;
+  }
+}

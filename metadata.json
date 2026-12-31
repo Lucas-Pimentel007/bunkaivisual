@@ -1,0 +1,6 @@
+{
+  "name": "Bunkai Visual Goju-Ryu",
+  "description": "Página de vendas do material digital Bunkai Visual Goju-Ryu — 120 aplicações desenhadas dos 12 katas com fichas lado a lado para celular e A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
