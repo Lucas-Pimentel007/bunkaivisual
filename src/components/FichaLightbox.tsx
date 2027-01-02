@@ -70,7 +70,10 @@ export const FichaLightbox: React.FC<FichaLightboxProps> = ({
 
         <div className="relative w-full rounded-xl bg-[#F7F2E7] p-2 sm:p-3 shadow-2xl flex items-center justify-center">
           <img
-            src={current.src}
+            src={current.lightboxSrc}
+            width={current.id === 1 ? 800 : 480}
+            height={current.id === 1 ? 1131 : 678}
+            decoding="async"
             alt={current.alt}
             referrerPolicy="no-referrer"
             className="max-h-[78vh] w-auto object-contain rounded-lg"

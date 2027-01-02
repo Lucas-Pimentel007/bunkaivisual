@@ -27,7 +27,25 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'non-blocking-css',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          return html.replace(
+            /<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g,
+            '<link rel="preload" as="style" crossorigin href="$1" onload="this.onload=null;this.rel=\'stylesheet\'">' +
+              '<noscript><link rel="stylesheet" crossorigin href="$1"></noscript>'
+          );
+        },
+      },
     ],
+    build: {
+      target: 'es2020',
+      cssMinify: true,
+      modulePreload: {
+        polyfill: false,
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

@@ -5,69 +5,110 @@ export const CHECKOUT_URLS = {
 } as const;
 
 export const IMAGES = {
-  heroMockup: 'https://i.ibb.co/9RsWDch/FILE-6.webp',
-  fichaDestaque: 'https://i.ibb.co/677hM0dM/Bunkai-Visual-Capa-e-Fichas-001-020-page-0002.jpg',
-  alunoDojo: 'https://i.ibb.co/zHN7mgX9/FILE-5.webp',
-  planoBasico: 'https://i.ibb.co/zHN7mgX9/FILE-5.webp',
-  planoCompleto: 'https://i.ibb.co/9RsWDch/FILE-6.webp',
-  garantiaSelo: 'https://i.ibb.co/3mHqcydK/selo-garantia.webp',
+  heroMockup: '/images/hero-640.webp',
+  heroMockupSrcSet: '/images/hero-480.webp 480w, /images/hero-640.webp 640w, /images/hero-1080.webp 1080w',
+  fichaDestaque: '/images/ficha-01-800.webp',
+  fichaDestaqueSrcSet: '/images/ficha-01-480.webp 480w, /images/ficha-01-800.webp 800w',
+  alunoDojo: '/images/aluno-800.webp',
+  alunoDojoSrcSet: '/images/aluno-480.webp 480w, /images/aluno-800.webp 800w',
+  planoBasico: '/images/aluno-800.webp',
+  planoBasicoSrcSet: '/images/aluno-480.webp 480w, /images/aluno-800.webp 800w',
+  planoCompleto: '/images/hero-640.webp',
+  planoCompletoSrcSet: '/images/hero-480.webp 480w, /images/hero-640.webp 640w, /images/hero-1080.webp 1080w',
+  garantiaSelo: '/images/garantia-200.webp',
 } as const;
 
 export interface FichaItem {
   id: number;
   src: string;
+  srcSet: string;
+  lightboxSrc: string;
   alt: string;
   label: string;
+  width: number;
+  height: number;
 }
 
 export const CARROSSEL_FICHAS: FichaItem[] = [
   {
     id: 1,
-    src: 'https://i.ibb.co/677hM0dM/Bunkai-Visual-Capa-e-Fichas-001-020-page-0002.jpg',
+    src: '/images/ficha-01-360.webp',
+    srcSet: '/images/ficha-01-360.webp 360w, /images/ficha-01-480.webp 480w',
+    lightboxSrc: '/images/ficha-01-800.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 1',
     label: 'Ficha 01',
+    width: 360,
+    height: 509,
   },
   {
     id: 2,
-    src: 'https://i.ibb.co/1Y0Y4BHM/Bunkai-Visual-Capa-e-Fichas-001-020-page-0003.jpg',
+    src: '/images/ficha-02-360.webp',
+    srcSet: '/images/ficha-02-360.webp 360w, /images/ficha-02-480.webp 480w',
+    lightboxSrc: '/images/ficha-02-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 2',
     label: 'Ficha 02',
+    width: 360,
+    height: 509,
   },
   {
     id: 3,
-    src: 'https://i.ibb.co/tT4SvXxk/Bunkai-Visual-Capa-e-Fichas-001-020-page-0004.jpg',
+    src: '/images/ficha-03-360.webp',
+    srcSet: '/images/ficha-03-360.webp 360w, /images/ficha-03-480.webp 480w',
+    lightboxSrc: '/images/ficha-03-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 3',
     label: 'Ficha 03',
+    width: 360,
+    height: 509,
   },
   {
     id: 4,
-    src: 'https://i.ibb.co/xK4fQQF4/Bunkai-Visual-Capa-e-Fichas-001-020-page-0005.jpg',
+    src: '/images/ficha-04-360.webp',
+    srcSet: '/images/ficha-04-360.webp 360w, /images/ficha-04-480.webp 480w',
+    lightboxSrc: '/images/ficha-04-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 4',
     label: 'Ficha 04',
+    width: 360,
+    height: 509,
   },
   {
     id: 5,
-    src: 'https://i.ibb.co/PsxL83S1/Bunkai-Visual-Capa-e-Fichas-001-020-page-0006.jpg',
+    src: '/images/ficha-05-360.webp',
+    srcSet: '/images/ficha-05-360.webp 360w, /images/ficha-05-480.webp 480w',
+    lightboxSrc: '/images/ficha-05-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 5',
     label: 'Ficha 05',
+    width: 360,
+    height: 509,
   },
   {
     id: 6,
-    src: 'https://i.ibb.co/bMYnWMT3/Bunkai-Visual-Capa-e-Fichas-001-020-page-0007.jpg',
+    src: '/images/ficha-06-360.webp',
+    srcSet: '/images/ficha-06-360.webp 360w, /images/ficha-06-480.webp 480w',
+    lightboxSrc: '/images/ficha-06-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 6',
     label: 'Ficha 06',
+    width: 360,
+    height: 509,
   },
   {
     id: 7,
-    src: 'https://i.ibb.co/bg3hNWcf/Bunkai-Visual-Capa-e-Fichas-001-020-page-0008.jpg',
+    src: '/images/ficha-07-360.webp',
+    srcSet: '/images/ficha-07-360.webp 360w, /images/ficha-07-480.webp 480w',
+    lightboxSrc: '/images/ficha-07-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 7',
     label: 'Ficha 07',
+    width: 360,
+    height: 509,
   },
   {
     id: 8,
-    src: 'https://i.ibb.co/4RRZww6c/Bunkai-Visual-Capa-e-Fichas-001-020-page-0009.jpg',
+    src: '/images/ficha-08-360.webp',
+    srcSet: '/images/ficha-08-360.webp 360w, /images/ficha-08-480.webp 480w',
+    lightboxSrc: '/images/ficha-08-480.webp',
     alt: 'Ficha de bunkai visual Goju-Ryu número 8',
     label: 'Ficha 08',
+    width: 360,
+    height: 509,
   },
 ];
 
@@ -197,6 +238,7 @@ export interface BonusItem {
   title: string;
   description: string;
   image: string;
+  srcSet: string;
   checks: string[];
   value: string;
 }
@@ -206,7 +248,8 @@ export const BONUS_ITEMS: BonusItem[] = [
     number: 1,
     title: 'Defesa Pessoal do Goju-Ryu',
     description: '12 situações reais e o trecho do kata que responde a cada uma.',
-    image: 'https://i.ibb.co/spKM0h2f/FILE.webp',
+    image: '/images/bonus-1-600.webp',
+    srcSet: '/images/bonus-1-400.webp 400w, /images/bonus-1-600.webp 600w',
     checks: [
       'Situações de pegada no pulso, agarrão e soco',
       'Ligação direta com o trecho exato do kata',
@@ -218,7 +261,8 @@ export const BONUS_ITEMS: BonusItem[] = [
     number: 2,
     title: 'Bunkai em Dupla: 12 Roteiros',
     description: 'Um roteiro pronto por kata para treinar a aplicação com um parceiro no dojo.',
-    image: 'https://i.ibb.co/FbSQrV0X/FILE-4.webp',
+    image: '/images/bonus-2-600.webp',
+    srcSet: '/images/bonus-2-400.webp 400w, /images/bonus-2-600.webp 600w',
     checks: [
       '1 roteiro estruturado para cada um dos 12 katas',
       'Progressão do ritmo lento até a execução real',
@@ -230,7 +274,8 @@ export const BONUS_ITEMS: BonusItem[] = [
     number: 3,
     title: 'Simulado da Banca de Bunkai',
     description: 'As perguntas "para que serve esse movimento?" separadas por nível, com a resposta curta para falar na banca.',
-    image: 'https://i.ibb.co/ymVv9hTr/FILE-1.webp',
+    image: '/images/bonus-3-600.webp',
+    srcSet: '/images/bonus-3-400.webp 400w, /images/bonus-3-600.webp 600w',
     checks: [
       'Perguntas organizadas do iniciante ao dan',
       'Respostas curtas e objetivas para o exame',
@@ -242,7 +287,8 @@ export const BONUS_ITEMS: BonusItem[] = [
     number: 4,
     title: 'Mapa do Kata (Embusen)',
     description: 'O mapa do chão de cada kata com o número de cada aplicação no ponto onde ela acontece.',
-    image: 'https://i.ibb.co/ympjPfLZ/FILE-3.webp',
+    image: '/images/bonus-4-600.webp',
+    srcSet: '/images/bonus-4-400.webp 400w, /images/bonus-4-600.webp 600w',
     checks: [
       'Embusen completo dos 12 katas Goju-Ryu',
       'Numeração exata de cada aplicação no trajeto',
@@ -254,7 +300,8 @@ export const BONUS_ITEMS: BonusItem[] = [
     number: 5,
     title: 'Certificado de Conclusão',
     description: 'Ao concluir os 12 katas, você recebe o certificado do Bunkai Visual Goju-Ryu com o seu nome.',
-    image: 'https://i.ibb.co/wFcMBR6M/FILE-2.webp',
+    image: '/images/bonus-5-600.webp',
+    srcSet: '/images/bonus-5-400.webp 400w, /images/bonus-5-600.webp 600w',
     checks: [
       'Emitido com o seu nome ao concluir os 12 katas',
       'Registro visual da sua jornada de estudo',

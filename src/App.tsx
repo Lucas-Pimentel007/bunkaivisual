@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import {
   Check,
   Columns2,
@@ -39,9 +39,14 @@ import { ResilientImage } from './components/ResilientImage';
 import { CountdownTimer } from './components/CountdownTimer';
 import { GuaranteeSeal } from './components/GuaranteeSeal';
 import { UpgradeModal } from './components/UpgradeModal';
-import { FichaLightbox } from './components/FichaLightbox';
-import { LegalModal } from './components/LegalModal';
 import { PaymentTrustRow } from './components/PaymentTrustRow';
+
+const FichaLightbox = lazy(() =>
+  import('./components/FichaLightbox').then((m) => ({ default: m.FichaLightbox }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
 
 function renderMaterialIcon(icon: MaterialCardItem['icon']) {
   const cls = 'w-6 h-6 text-[#14555A]';
@@ -125,8 +130,13 @@ export default function App() {
             <div className="mt-8 sm:mt-10 max-w-3xl mx-auto">
               <ResilientImage
                 src={IMAGES.heroMockup}
+                srcSet={IMAGES.heroMockupSrcSet}
+                sizes="(max-width: 640px) calc(100vw - 32px), 768px"
+                width={640}
+                height={640}
                 alt="Mockup do material Bunkai Visual Goju-Ryu com fichas e celular"
                 loading="eager"
+                decoding="sync"
                 fetchPriority="high"
                 fit="contain"
                 wrapperClassName="w-full rounded-2xl bg-[#1C1B1A] aspect-[4/3] sm:aspect-[16/10]"
@@ -194,10 +204,15 @@ export default function App() {
               >
                 <ResilientImage
                   src={IMAGES.fichaDestaque}
+                  srcSet={IMAGES.fichaDestaqueSrcSet}
+                  sizes="(max-width: 768px) calc(100vw - 48px), 744px"
+                  width={800}
+                  height={1131}
                   alt="Ficha em destaque do Bunkai Visual Goju-Ryu mostrando kata e aplicação lado a lado"
                   loading="lazy"
+                  decoding="async"
                   fit="contain"
-                  wrapperClassName="w-full rounded-xl bg-white"
+                  wrapperClassName="w-full aspect-[800/1131] rounded-xl bg-white"
                 />
                 <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#14555A]">
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
@@ -217,10 +232,15 @@ export default function App() {
                   >
                     <ResilientImage
                       src={ficha.src}
+                      srcSet={ficha.srcSet}
+                      sizes="(max-width: 640px) 68vw, 260px"
+                      width={ficha.width}
+                      height={ficha.height}
                       alt={ficha.alt}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       fit="contain"
-                      wrapperClassName="w-full aspect-[3/4] rounded-lg bg-white"
+                      wrapperClassName="w-full aspect-[360/509] rounded-lg bg-white"
                     />
                   </div>
                 ))}
@@ -306,10 +326,15 @@ export default function App() {
                 <div className="lg:col-span-5 bg-[#1C1B1A] flex items-center justify-center">
                   <ResilientImage
                     src={IMAGES.alunoDojo}
+                    srcSet={IMAGES.alunoDojoSrcSet}
+                    sizes="(max-width: 1024px) calc(100vw - 32px), 420px"
+                    width={800}
+                    height={589}
                     alt="Aluno estudando as fichas do Bunkai Visual no dojo"
                     loading="lazy"
+                    decoding="async"
                     fit="contain"
-                    wrapperClassName="w-full"
+                    wrapperClassName="w-full aspect-[800/589]"
                     className="!h-auto block"
                   />
                 </div>
@@ -393,8 +418,13 @@ export default function App() {
               <div className="mt-7 max-w-2xl mx-auto">
                 <ResilientImage
                   src={IMAGES.heroMockup}
+                  srcSet={IMAGES.heroMockupSrcSet}
+                  sizes="(max-width: 640px) calc(100vw - 80px), 672px"
+                  width={640}
+                  height={640}
                   alt="Mockup completo do Bunkai Visual Goju-Ryu"
                   loading="lazy"
+                  decoding="async"
                   fit="contain"
                   wrapperClassName="w-full rounded-xl aspect-[4/3] sm:aspect-[16/10]"
                 />
@@ -453,8 +483,13 @@ export default function App() {
                     <div className="p-4 bg-[#F7F2E7]/60 border-b border-[#1C1B1A]/10">
                       <ResilientImage
                         src={bonus.image}
+                        srcSet={bonus.srcSet}
+                        sizes="(max-width: 768px) calc(100vw - 64px), 440px"
+                        width={600}
+                        height={600}
                         alt={`Bônus ${bonus.number}: ${bonus.title}`}
                         loading="lazy"
+                        decoding="async"
                         fit="contain"
                         wrapperClassName="w-full aspect-[4/3] rounded-xl bg-white"
                       />
@@ -528,8 +563,13 @@ export default function App() {
                 <div className="mt-5">
                   <ResilientImage
                     src={IMAGES.planoBasico}
+                    srcSet={IMAGES.planoBasicoSrcSet}
+                    sizes="(max-width: 768px) calc(100vw - 80px), 420px"
+                    width={800}
+                    height={589}
                     alt="Plano Básico Bunkai Visual Goju-Ryu"
                     loading="lazy"
+                    decoding="async"
                     fit="contain"
                     wrapperClassName="w-full aspect-[4/3] rounded-xl bg-[#F7F2E7]/60"
                   />
@@ -604,8 +644,13 @@ export default function App() {
                 <div className="mt-5">
                   <ResilientImage
                     src={IMAGES.planoCompleto}
+                    srcSet={IMAGES.planoCompletoSrcSet}
+                    sizes="(max-width: 768px) calc(100vw - 80px), 420px"
+                    width={640}
+                    height={640}
                     alt="Plano Completo Bunkai Visual Goju-Ryu com os 5 bônus"
                     loading="lazy"
+                    decoding="async"
                     fit="contain"
                     wrapperClassName="w-full aspect-[4/3] rounded-xl bg-[#262422]"
                   />
@@ -876,16 +921,24 @@ export default function App() {
         onClose={() => setUpgradeModalOpen(false)}
       />
 
-      {/* Ficha zoom lightbox */}
-      <FichaLightbox
-        fichas={CARROSSEL_FICHAS}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={(idx) => setLightboxIndex(idx)}
-      />
+      {/* Ficha zoom lightbox (lazy-loaded on interaction) */}
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <FichaLightbox
+            fichas={CARROSSEL_FICHAS}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onChangeIndex={(idx) => setLightboxIndex(idx)}
+          />
+        </Suspense>
+      )}
 
-      {/* Footer legal info modal */}
-      <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      {/* Footer legal info modal (lazy-loaded on interaction) */}
+      {legalDoc !== null && (
+        <Suspense fallback={null}>
+          <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

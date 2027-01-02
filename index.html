@@ -11,19 +11,28 @@
     <meta property="og:image" content="https://i.ibb.co/9RsWDch/FILE-6.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1C1B1A" />
+    <link rel="preload" as="image" href="/images/hero-640.webp" imagesrcset="/images/hero-480.webp 480w, /images/hero-640.webp 640w, /images/hero-1080.webp 1080w" imagesizes="(max-width: 640px) calc(100vw - 32px), 768px" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+    <style>
+      /* Critical above-the-fold CSS for instant mobile FCP/LCP and zero CLS */
+      *,::before,::after{box-sizing:border-box}
+      html{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:#F7F2E7;color:#1C1B1A;-webkit-text-size-adjust:100%}
+      body{margin:0;background:#F7F2E7;color:#1C1B1A;-webkit-font-smoothing:antialiased}
+      .bg-carvao-sumi{background-color:#1C1B1A;background-image:radial-gradient(ellipse at 50% 0%,rgba(179,39,30,.09) 0%,transparent 55%)}
+      .font-display{font-family:"Barlow Condensed",system-ui,sans-serif}
+      .w-full{width:100%}.bg-\[\#B3271E\]{background-color:#B3271E}.text-\[\#F7F2E7\]{color:#F7F2E7}
+      .text-center{text-align:center}.mx-auto{margin-left:auto;margin-right:auto}
+      .aspect-\[4\/3\]{aspect-ratio:4/3}.rounded-2xl{border-radius:1rem}
+      .overflow-hidden{overflow:hidden}.object-contain{object-fit:contain}
+      img{display:block;max-width:100%}
+      @media(min-width:640px){.sm\:aspect-\[16\/10\]{aspect-ratio:16/10}}
+    </style>
     <!-- PIXEL FACEBOOK: colar aqui o código do pixel [PIXEL_FACEBOOK_ID] -->
-    <!-- PIXEL LOWTRACK -->
-    <script>
-      window.pixelId = "lt_px_7344de22ee3b";
-      var a = document.createElement("script");
-      a.setAttribute("async", "");
-      a.setAttribute("defer", "");
-      a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
-      document.head.appendChild(a);
-    </script>
+    <script src="https://gateway.zuptos.com.br/v1/px.js?c=db1e496d-2007-4723-86ad-57308b571915" async defer></script>
+    <script src="https://track.zuptos.com.br/v1/t.js" async defer></script>
   </head>
   <body class="bg-[#F7F2E7] text-[#1C1B1A] antialiased selection:bg-[#B3271E] selection:text-[#F7F2E7]">
     <div id="root"></div>

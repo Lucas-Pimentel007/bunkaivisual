@@ -3,20 +3,30 @@ import { BookOpen } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
   alt: string;
   className?: string;
   wrapperClassName?: string;
   loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
   fetchPriority?: 'high' | 'low' | 'auto';
   fit?: 'contain' | 'cover';
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
+  srcSet,
+  sizes,
+  width,
+  height,
   alt,
   className = '',
   wrapperClassName = '',
   loading = 'lazy',
+  decoding,
   fetchPriority = 'auto',
   fit = 'contain',
 }) => {
@@ -37,12 +47,19 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     );
   }
 
+  const resolvedDecoding = decoding ?? (loading === 'lazy' ? 'async' : 'sync');
+
   return (
     <div className={`overflow-hidden ${wrapperClassName}`}>
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
+        width={width}
+        height={height}
         alt={alt}
         loading={loading}
+        decoding={resolvedDecoding}
         fetchPriority={fetchPriority}
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
